@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bài tập 3 - Duyệt và sửa nội dung</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      margin: 0;
+      padding: 24px;
+      background: #f1e3c6; 
+      color: #333;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: transparent;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .box {
+      background: #f1e3c6; 
+      border: 1px solid #d4c39a;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .box p {
+      margin: 8px 0;
+      padding: 8px 10px;
+      background: #fff6de;
+      border: 1px solid #e6d3a1;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 10px 12px;
+      background: #ffffff; 
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    input::placeholder {
+      color: #999;
+    }
+
+    button {
+      padding: 10px 14px;
+      background: #0d6efd; 
+      color: #fff;
+      border: 1px solid #0b5ed7;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background: #0b5ed7;
+    }
+
+    .submit-area {
+      margin-top: 20px;
+      padding: 16px;
+      border: 1px dashed #cfcfcf;
+      border-radius: 8px;
+      background: transparent;
+    }
+
+    .submit-area .submit-btn {
+      background: #ffc107;
+      color: #333;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Bài tập 3: Duyệt và sửa nội dung</h2>
+
+    <div id="contentBox" class="box">
+      <p>Đoạn 1</p>
+      <p>Đoạn 2</p>
+    </div>
+
+    <div class="actions">
+      <button id="editBtn">Sửa văn bản</button>
+      <input id="searchInput" type="text" placeholder="Tìm kiếm (demo)"/>
+      <button id="searchApply">Áp dụng</button>
+    </div>
+
+    <div class="submit-area">
+      <h3>Trạng thái bài nộp</h3>
+      <p>Nhấn nút dưới để mô phỏng nộp bài.</p>
+      <button class="submit-btn">Thêm bài nộp</button>
+    </div>
+  </div>
+
+  <script>
+    
+    document.getElementById('editBtn').addEventListener('click', function () {
+      const box = document.getElementById('contentBox');
+      const editableTags = ['P', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'SPAN', 'DIV', 'LI'];
+      const nodes = box.querySelectorAll('*');
+
+      nodes.forEach(node => {
+        if (editableTags.includes(node.tagName)) {
+          const oldText = node.textContent.trim();
+          if (oldText.length > 0 && !oldText.includes('(đã sửa)')) {
+            node.textContent = `${oldText} (đã sửa)`;
+          }
+        }
+      });
+    });
+
+    
+    document.getElementById('searchApply').addEventListener('click', function () {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const items = document.querySelectorAll('#contentBox p');
+
+      items.forEach(p => {
+        const text = p.textContent.toLowerCase();
+        p.style.outline = text.includes(q) && q ? '2px solid #0d6efd' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
